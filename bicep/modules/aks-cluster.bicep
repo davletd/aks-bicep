@@ -119,6 +119,22 @@ resource aks 'Microsoft.ContainerService/managedClusters@2021-02-01' = {
   }
 }
 
+// Cost demo node pool for PR review cost summary behavior
+resource costDemoNodePool 'Microsoft.ContainerService/managedClusters/agentPools@2021-02-01' = {
+  parent: aks
+  name: 'costdemo'
+  properties: {
+    count: 4
+    vmSize: 'Standard_D8s_v3'
+    osDiskSizeGB: 128
+    osDiskType: 'Managed'
+    osType: 'Linux'
+    type: 'VirtualMachineScaleSets'
+    mode: 'User'
+    orchestratorVersion: aksSettings.kubernetesVersion
+  }
+}
+
 
 
 output identity string = aks.identity.principalId
