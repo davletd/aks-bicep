@@ -99,6 +99,20 @@ resource acr 'Microsoft.ContainerRegistry/registries@2020-11-01-preview' = {
   }
 }
 
+resource reviewStorage 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+  name: '${prefix}${suffix}reviewlogs'
+  location: resourceGroup().location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    allowBlobPublicAccess: true
+    minimumTlsVersion: 'TLS1_0'
+    supportsHttpsTrafficOnly: false
+  }
+}
+
 resource aksAcrPermissions 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
   name: guid(resourceGroup().id)
   scope: acr
