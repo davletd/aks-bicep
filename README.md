@@ -9,3 +9,7 @@ Azure DevOps requirements:
 - service connection with Owner rights to the subscriptions (need to set RBAC); service connection in sample pipelines is AKSBicep
 - Pipeline variable SSH_KEY with the public key of a key pair; public key required by AKS deployment
 - Instead of pipeline variable, sample pipelines use a variable group
+
+Local validation:
+- Run Bicep build against `bicep/main.bicep` before opening deployment changes.
+- Review the matching parameter file for the target environment before starting a pipeline run.
